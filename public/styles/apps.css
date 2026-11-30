@@ -387,12 +387,18 @@
 @media (max-width: 640px) {
 	.app-split {
 		grid-template-columns: 1fr;
+		grid-template-rows: auto minmax(0, 1fr);
 	}
 	.app-sidebar {
 		flex-direction: row;
+		align-items: center;
+		padding: 6px 8px;
 		overflow-x: auto;
 		border-right: none;
 		border-bottom: 1px solid var(--separator);
+	}
+	.side-btn {
+		white-space: nowrap;
 	}
 	.side-label {
 		display: none;

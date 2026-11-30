@@ -76,6 +76,7 @@ textarea {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
+	white-space: nowrap;
 }
 
 .menu-btn:hover {
@@ -708,7 +709,8 @@ textarea {
 		width: 38px;
 		height: 38px;
 	}
-	.menubar-hide-sm {
+	.menubar-hide-sm,
+	.session-pill {
 		display: none;
 	}
 }
