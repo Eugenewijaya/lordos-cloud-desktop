@@ -1,0 +1,124 @@
+/* ==========================================================================
+   LordOS Official Design Tokens (Adapted from lordbasex/LordOS themes/default)
+   Supports Flow & Classic desktop styles, Light & Dark modes, 5 accents, 4 wallpapers
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+	--accent-azul: #0a84ff;
+	--accent-verde: #28b84c;
+	--accent-naranja: #eb8600;
+	--accent-rosa: #e62e53;
+	--accent-grafito: #6e6e73;
+
+	--accent: var(--accent-azul);
+	--accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+	--accent-ink: #ffffff;
+
+	--text: #1d1d1f;
+	--text-dim: rgba(60, 60, 67, 0.66);
+	--text-muted: rgba(60, 60, 67, 0.46);
+	--window-bg: #ffffff;
+	--sidebar-bg: #f3f3f6;
+	--title-bg: #ececef;
+	--input-bg: #ffffff;
+	--control: #e3e3e8;
+	--hover: rgba(0, 0, 0, 0.055);
+	--separator: rgba(0, 0, 0, 0.085);
+	--window-border: rgba(0, 0, 0, 0.14);
+
+	--menu-bg: rgba(250, 250, 252, 0.72);
+	--menu-text: #1d1d1f;
+	--menu-hover: rgba(0, 0, 0, 0.08);
+	--panel-bg: rgba(246, 246, 248, 0.86);
+	--dock-bg: rgba(255, 255, 255, 0.46);
+	--dock-border: rgba(255, 255, 255, 0.62);
+
+	--win-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.08);
+	--win-shadow-inactive:
+		0 12px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+
+	--font-sans:
+		"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+		sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+[data-theme="dark"] {
+	--accent-verde: #30d158;
+	--accent-naranja: #ff9f0a;
+	--accent-rosa: #ff375f;
+	--accent-grafito: #98989d;
+
+	--text: #f5f5f7;
+	--text-dim: rgba(235, 235, 245, 0.62);
+	--text-muted: rgba(235, 235, 245, 0.42);
+	--window-bg: #1f1f23;
+	--sidebar-bg: #26262b;
+	--title-bg: #2b2b30;
+	--input-bg: #2a2a2f;
+	--control: #3a3a40;
+	--hover: rgba(255, 255, 255, 0.075);
+	--separator: rgba(255, 255, 255, 0.085);
+	--window-border: rgba(255, 255, 255, 0.13);
+
+	--menu-bg: rgba(24, 24, 30, 0.64);
+	--menu-text: #f5f5f7;
+	--menu-hover: rgba(255, 255, 255, 0.14);
+	--panel-bg: rgba(36, 36, 42, 0.84);
+	--dock-bg: rgba(42, 42, 50, 0.54);
+	--dock-border: rgba(255, 255, 255, 0.16);
+
+	--win-shadow: 0 28px 70px rgba(0, 0, 0, 0.58), 0 4px 16px rgba(0, 0, 0, 0.35);
+	--win-shadow-inactive:
+		0 14px 34px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+[data-accent="azul"] {
+	--accent: var(--accent-azul);
+}
+[data-accent="verde"] {
+	--accent: var(--accent-verde);
+}
+[data-accent="naranja"] {
+	--accent: var(--accent-naranja);
+}
+[data-accent="rosa"] {
+	--accent: var(--accent-rosa);
+}
+[data-accent="grafito"] {
+	--accent: var(--accent-grafito);
+}
+
+/* ---------- Atmospheric LordOS Wallpapers ---------- */
+[data-wallpaper="ocean"] {
+	--wallpaper:
+		radial-gradient(120% 90% at 15% 15%, #56b4e9 0%, transparent 55%),
+		radial-gradient(100% 85% at 85% 20%, #1b6ca8 0%, transparent 60%),
+		radial-gradient(110% 90% at 70% 88%, #0f4c5c 0%, transparent 62%),
+		linear-gradient(145deg, #0b2545 0%, #134074 48%, #1d6f8a 100%);
+}
+
+[data-wallpaper="alpine"] {
+	--wallpaper:
+		radial-gradient(110% 80% at 22% 18%, #8ecae6 0%, transparent 54%),
+		radial-gradient(95% 80% at 82% 28%, #2a9d8f 0%, transparent 58%),
+		radial-gradient(115% 95% at 50% 92%, #264653 0%, transparent 65%),
+		linear-gradient(155deg, #1d3557 0%, #2b5876 52%, #1f4e5f 100%);
+}
+
+[data-wallpaper="sunset"] {
+	--wallpaper:
+		radial-gradient(115% 85% at 20% 20%, #f4a261 0%, transparent 55%),
+		radial-gradient(100% 80% at 82% 24%, #e76f51 0%, transparent 58%),
+		radial-gradient(110% 90% at 60% 90%, #3d405b 0%, transparent 64%),
+		linear-gradient(150deg, #2b2d42 0%, #6d4c5b 48%, #b56576 100%);
+}
+
+[data-wallpaper="graphite"] {
+	--wallpaper:
+		radial-gradient(110% 85% at 25% 18%, #4a5568 0%, transparent 55%),
+		radial-gradient(95% 80% at 80% 80%, #2d3748 0%, transparent 60%),
+		linear-gradient(145deg, #1a202c 0%, #242b35 50%, #171923 100%);
+}

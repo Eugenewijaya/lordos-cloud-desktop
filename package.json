@@ -1,0 +1,11 @@
+{
+	"name": "lordos-cloud-desktop",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "LordOS Cloud Web Desktop — 24/7 Free Browser Virtual Computer on Vercel inspired by lordbasex/LordOS.",
+	"scripts": {
+		"test": "node --test tests/*.test.js",
+		"lint": "biome check api lib public/js public/styles public/index.html tests"
+	}
+}

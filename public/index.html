@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-style="flow" data-accent="azul" data-wallpaper="ocean">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>LordOS Cloud Desktop — Komputer Virtual Antigravity</title>
+	<meta name="description" content="Komputer virtual di browser bergaya LordOS (Flow & Classic) yang aktif 24/7 gratis di Vercel, lengkap dengan Cloud Filesystem, Yuki Chat, Terminal Antigravity, dan Store 85-Repo." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/styles/tokens.css" />
+	<link rel="stylesheet" href="/styles/shell.css" />
+	<link rel="stylesheet" href="/styles/apps.css" />
+</head>
+<body>
+	<!-- ==================== LORDOS GREETER LOCK SCREEN ==================== -->
+	<section class="greeter" id="greeterScreen" aria-label="Layar Kunci LordOS">
+		<div class="greeter-clock">
+			<div class="greeter-time" id="greeterTime">09:41</div>
+			<div class="greeter-date" id="greeterDate">Senin, 30 November</div>
+		</div>
+
+		<div class="greeter-card">
+			<div class="greeter-avatar" aria-hidden="true">EW</div>
+			<div class="greeter-user">Eugene Wijaya</div>
+			<p class="greeter-sub">Masukkan passcode untuk membuka Cloud Filesystem &amp; Antigravity Sync</p>
+
+			<form class="greeter-form" id="greeterForm">
+				<input
+					id="greeterPasscode"
+					class="greeter-input"
+					type="password"
+					autocomplete="current-password"
+					placeholder="Passcode LordOS..."
+					aria-label="Passcode LordOS"
+				/>
+				<button type="submit" class="greeter-submit" id="btnUnlockCloud">Buka</button>
+			</form>
+
+			<div class="greeter-error" id="greeterError" role="alert"></div>
+
+			<button type="button" class="greeter-guest" id="btnGuestMode">
+				Masuk Mode Tamu (Penyimpanan Browser Lokal)
+			</button>
+		</div>
+
+		<div class="greeter-foot">LordOS 0.8.9 Web · Vercel Serverless · Rp 0 Forever</div>
+	</section>
+
+	<!-- ==================== DESKTOP SHELL ==================== -->
+	<div class="desktop-root" id="desktopRoot">
+		<!-- Flow Top Menu Bar -->
+		<header class="menubar">
+			<div class="menubar-left">
+				<button type="button" class="menu-btn is-brand" id="btnOpenAbout" title="Tentang Sistem">
+					<span>◆ LordOS</span>
+				</button>
+				<span class="menu-btn is-active-app" id="menuActiveApp">Desktop</span>
+				<button type="button" class="menu-btn menubar-hide-sm" id="btnMenuFiles">Files</button>
+				<button type="button" class="menu-btn menubar-hide-sm" id="btnMenuTerminal">Yuki &amp; Terminal</button>
+				<button type="button" class="menu-btn menubar-hide-sm" id="btnMenuStore">Store (85)</button>
+			</div>
+
+			<div class="menubar-right">
+				<span class="session-pill" id="sessionBadge">Tamu Lokal</span>
+				<button type="button" class="menu-btn" id="btnSpotlight" title="Cari Aplikasi (Ctrl+K)">⌕ Cari</button>
+				<button type="button" class="menu-btn" id="btnControlCenter" title="Control Center">☰ Kontrol</button>
+				<span class="menu-btn" id="menubarClock">09:41</span>
+			</div>
+		</header>
+
+		<!-- Workspace Stage -->
+		<main class="workspace" id="workspaceStage">
+			<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">LordOS Cloud Web Desktop</h1>
+
+			<div class="desktop-shortcuts" id="desktopShortcuts"></div>
+		</main>
+
+		<!-- Flow Floating Dock -->
+		<div class="flow-dock-wrap">
+			<nav class="flow-dock" id="flowDock" aria-label="Dock Aplikasi"></nav>
+		</div>
+
+		<!-- Classic Taskbar -->
+		<footer class="classic-bar">
+			<button type="button" class="classic-start" id="btnClassicStart">◆ Start</button>
+			<div class="classic-tasks" id="classicTasks"></div>
+			<div class="classic-tray">
+				<button type="button" class="os-btn" id="btnClassicControl">Kontrol</button>
+				<span id="classicClock">09:41</span>
+			</div>
+		</footer>
+	</div>
+
+	<!-- Control Center Popover -->
+	<aside class="control-center" id="controlCenter" aria-label="Control Center">
+		<div style="display:flex;justify-content:space-between;align-items:center;">
+			<strong>Control Center</strong>
+			<button type="button" class="os-btn" id="btnLockScreen">Kunci Layar</button>
+		</div>
+		<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+			<button type="button" class="os-btn" id="ccToggleTheme">Mode Gelap/Terang</button>
+			<button type="button" class="os-btn" id="ccToggleStyle">Flow ↔ Classic</button>
+		</div>
+		<div style="font-size:11.5px;color:var(--text-dim);">
+			Biaya Cloud: <strong style="color:var(--accent);">Rp 0 (Always-Free)</strong>
+		</div>
+	</aside>
+
+	<!-- Spotlight App Launcher (Ctrl/Cmd + K) -->
+	<div class="spotlight-backdrop" id="spotlightBackdrop">
+		<div class="spotlight-box" role="dialog" aria-label="Pencarian Aplikasi dan Perintah">
+			<input
+				id="spotlightInput"
+				class="spotlight-input"
+				type="search"
+				autocomplete="off"
+				placeholder="Buka aplikasi atau cari dari 85 repositori (Ctrl+K)..."
+			/>
+			<div class="spotlight-results" id="spotlightResults"></div>
+		</div>
+	</div>
+
+	<div class="os-toast" id="osToast" role="status" aria-live="polite"></div>
+
+	<script type="module" src="/js/main.js"></script>
+</body>
+</html>
